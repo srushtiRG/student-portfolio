@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-violet-accent: #7C3AED;
+  --color-orange-accent: #F97316;
+
+  --color-light-primary: #630ED4;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #7C3AED;
+  --color-light-on-primary-container: #EDE0FF;
+  --color-light-secondary: #9D4300;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FD761A;
+  --color-light-on-secondary-container: #5C2400;
+  --color-light-tertiary: #7D3D00;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-background: #FCF8FF;
+  --color-light-on-background: #1B1B22;
+  --color-light-surface: #FCF8FF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F5F2FD;
+  --color-light-surface-container: #EFECF7;
+  --color-light-surface-container-high: #EAE7F1;
+  --color-light-surface-container-highest: #E4E1EB;
+  --color-light-on-surface: #1B1B22;
+  --color-light-on-surface-variant: #4A4455;
+  --color-light-outline: #7B7487;
+  --color-light-outline-variant: #CCC3D8;
+
+  --color-dark-primary: #D2BBFF;
+  --color-dark-on-primary: #3F008E;
+  --color-dark-primary-container: #7C3AED;
+  --color-dark-on-primary-container: #EDE0FF;
+  --color-dark-secondary: #FFB690;
+  --color-dark-on-secondary: #552100;
+  --color-dark-secondary-container: #EC6A06;
+  --color-dark-on-secondary-container: #421800;
+  --color-dark-tertiary: #FFB784;
+  --color-dark-on-tertiary: #4F2500;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-background: #0E0E14;
+  --color-dark-on-background: #E4E1EB;
+  --color-dark-surface: #13131A;
+  --color-dark-surface-container-lowest: #0E0E14;
+  --color-dark-surface-container-low: #1B1B22;
+  --color-dark-surface-container: #1F1F26;
+  --color-dark-surface-container-high: #2A2931;
+  --color-dark-surface-container-highest: #34343C;
+  --color-dark-on-surface: #E4E1EB;
+  --color-dark-on-surface-variant: #CCC3D8;
+  --color-dark-outline: #958DA1;
+  --color-dark-outline-variant: #4A4455;
+
+  --font-display: "Gelasio", Georgia, serif;
+  --font-headline: "Gelasio", Georgia, serif;
+  --font-title: "Lato", system-ui, sans-serif;
+  --font-body: "Lato", system-ui, sans-serif;
+  --font-label: "Lato", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 80px;
+  --spacing-page-margin: 24px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  dialog::backdrop {
+    background: rgba(14, 14, 20, 0.82);
+  }
+}

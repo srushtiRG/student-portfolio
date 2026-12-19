@@ -1,0 +1,6 @@
+{
+  "name": "Siddhi & Srushti — MITAOE Pune Portfolio",
+  "description": "Interactive portfolio for Siddhi Kadam & Srushti Gawandi, B.Tech CS & Design students at MITAOE Pune, featuring a 3D Three.js developer desk and live project demos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

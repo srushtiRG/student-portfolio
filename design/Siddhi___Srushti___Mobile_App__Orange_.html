@@ -1,0 +1,744 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siddhi &amp; Srushti — MITAOE Student App</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="db3aee2824569ecf===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'violet-accent': '#7C3AED',
+        'orange-accent': '#F97316',
+        'light-primary': '#630ED4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3AED',
+        'light-on-primary-container': '#EDE0FF',
+        'light-secondary': '#9D4300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD761A',
+        'light-on-secondary-container': '#5C2400',
+        'light-tertiary': '#7D3D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FCF8FF',
+        'light-on-background': '#1B1B22',
+        'light-surface': '#FCF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FD',
+        'light-surface-container': '#EFECF7',
+        'light-surface-container-high': '#EAE7F1',
+        'light-surface-container-highest': '#E4E1EB',
+        'light-on-surface': '#1B1B22',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7487',
+        'light-outline-variant': '#CCC3D8',
+        'dark-primary': '#D2BBFF',
+        'dark-on-primary': '#3F008E',
+        'dark-primary-container': '#7C3AED',
+        'dark-on-primary-container': '#EDE0FF',
+        'dark-secondary': '#FFB690',
+        'dark-on-secondary': '#552100',
+        'dark-secondary-container': '#EC6A06',
+        'dark-on-secondary-container': '#421800',
+        'dark-tertiary': '#FFB784',
+        'dark-on-tertiary': '#4F2500',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#0E0E14',
+        'dark-on-background': '#E4E1EB',
+        'dark-surface': '#13131A',
+        'dark-surface-container-lowest': '#0E0E14',
+        'dark-surface-container-low': '#1B1B22',
+        'dark-surface-container': '#1F1F26',
+        'dark-surface-container-high': '#2A2931',
+        'dark-surface-container-highest': '#34343C',
+        'dark-on-surface': '#E4E1EB',
+        'dark-on-surface-variant': '#CCC3D8',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '320ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    dialog::backdrop {
+      background: rgba(14, 14, 20, 0.85);
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-orange-accent selection:text-dark-background">
+
+  <div id="top" class="min-h-screen flex flex-col max-w-md mx-auto border-x border-light-outline-variant dark:border-dark-outline-variant">
+
+    <!-- Mobile App Top Bar -->
+    <header class="sticky top-0 z-40 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-background/95 dark:bg-dark-background/95 px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+      <a href="#top" class="inline-flex items-center gap-gutter-sm min-w-0">
+        <!-- Custom Orange-Accented SVG App Icon -->
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="32" height="32" rx="9" fill="#1B1B22" stroke="#F97316" stroke-width="2"></rect>
+          <path d="M11 24L18 10L25 24" stroke="#E4E1EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M13.5 19.5H22.5" stroke="#F97316" stroke-width="2.4" stroke-linecap="round"></path>
+          <circle cx="27" cy="9" r="2.5" fill="#7C3AED"></circle>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Siddhi &amp; Srushti</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-orange-accent">MITAOE Pune App</span>
+        </div>
+      </a>
+
+      <!-- Theme Switch -->
+      <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch between Light and Dark theme" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-orange-accent bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+        <svg id="icon-sun" class="w-4 h-4 text-orange-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg id="icon-moon" class="w-4 h-4 text-orange-accent hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-xl px-gutter-md py-gutter-lg">
+
+      <!-- SECTION 1: HERO & STUDENT PROFILE -->
+      <section id="about" class="flex flex-col gap-gutter-md">
+        <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full border border-orange-accent bg-light-surface-container-low dark:bg-dark-surface-container">
+          <span class="w-2 h-2 rounded-full bg-orange-accent" aria-hidden="true"></span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">MITAOE Pune · B.Tech CS &amp; Design</span>
+        </div>
+
+        <h1 data-design-text-token="display-xl-mobile" class="font-display text-display-xl-mobile text-light-on-surface dark:text-dark-on-surface text-balance">
+          Building curious interfaces in code &amp; 3D.
+        </h1>
+
+        <!-- Student Profile Card -->
+        <div class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaPbW7TA_rB4eTuk2S-D9e3QfyoXe2CPaqBCf0fsk_aKhEn_8xuuPwRqiS37mbPMxFrJ66W4J_3nWKm1Th1VuoyN3Qu_DTLE7XYimcFV6Ev9yHU0CbcxD6WJCzTCziZliRBq3LRL21O0wp463i5C2E3A8zMb5c2azT09KrqZ6x_XmkqKwRNA33h1mAoOytZoHlWpr7Y4iq_qjiANahJW3DqViAx_qBjKCUg7vpE12IwJaR5-DaXnhYqw" alt="Portrait representing Siddhi Kadam and Srushti Gawandi, students at MITAOE Pune" class="w-16 h-16 rounded-md object-cover shrink-0 border-2 border-orange-accent" data-stitch-original-src="06e65090b9b4ffa7===../../images/avatar_student.jpg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Siddhi Kadam &amp; Srushti Gawandi</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-orange-accent">@mitaoe.pune</span>
+            </div>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            We are engineering students at MIT Academy of Engineering (MITAOE), Pune exploring interactive WebGL, thoughtful UI systems, and playful developer tools for campus clubs and hackathons.
+          </p>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <a href="#workspace-3d" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-orange-accent text-dark-background font-label text-label-lg">
+              <span data-design-text-token="label-lg">3D Desk</span>
+            </a>
+            <a href="#projects" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+              <span data-design-text-token="label-lg">Projects</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE 3D WORKSPACE (MOBILE APP STAGE) -->
+      <section id="workspace-3d" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-orange-accent">INTERACTIVE 3D DESK</span>
+          <button id="reset-camera-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm">
+            <span data-design-text-token="mono-sm">Reset View</span>
+          </button>
+        </div>
+
+        <div class="rounded-xl border border-orange-accent/50 bg-dark-surface-container-lowest overflow-hidden">
+          <div id="three-stage" class="w-full h-[300px] relative cursor-grab active:cursor-grabbing" aria-label="Interactive 3D developer workspace">
+            <!-- Floating Object Inspector Card -->
+            <div id="scene-inspector" class="hidden absolute bottom-gutter-sm left-gutter-sm right-gutter-sm z-10 rounded-lg border border-orange-accent bg-dark-surface-container p-gutter-sm text-dark-on-surface">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <span id="inspector-tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-orange-accent">OBJECT</span>
+                  <h3 id="inspector-title" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Laptop</h3>
+                </div>
+                <button id="inspector-close" type="button" aria-label="Close object inspector" class="p-1 text-dark-on-surface-variant">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+              <p id="inspector-desc" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs"></p>
+            </div>
+          </div>
+
+          <div class="border-t border-dark-outline-variant bg-dark-surface-container-low px-gutter-sm py-gutter-sm flex flex-wrap gap-gutter-xs">
+            <button type="button" data-focus-target="laptop" class="px-gutter-sm py-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-mono text-mono-sm hover:border-orange-accent"><span data-design-text-token="mono-sm">Laptop</span></button>
+            <button type="button" data-focus-target="monitor" class="px-gutter-sm py-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-mono text-mono-sm hover:border-orange-accent"><span data-design-text-token="mono-sm">Monitor</span></button>
+            <button type="button" data-focus-target="keyboard" class="px-gutter-sm py-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-mono text-mono-sm hover:border-orange-accent"><span data-design-text-token="mono-sm">Keyboard</span></button>
+            <button type="button" data-focus-target="lamp" class="px-gutter-sm py-gutter-xs rounded-full border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-mono text-mono-sm hover:border-orange-accent"><span data-design-text-token="mono-sm">Lamp</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: SKILLS & INTERESTS -->
+      <section id="skills" class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-orange-accent">CAPABILITIES</span>
+          <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface">
+            Skills &amp; Interests
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Filter skills by category">
+          <button type="button" data-skill-filter="all" aria-pressed="true" class="skill-filter-btn px-gutter-md py-gutter-xs rounded-full bg-orange-accent text-dark-background font-mono text-mono-sm"><span data-design-text-token="mono-sm">All</span></button>
+          <button type="button" data-skill-filter="languages" aria-pressed="false" class="skill-filter-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm"><span data-design-text-token="mono-sm">Languages</span></button>
+          <button type="button" data-skill-filter="web" aria-pressed="false" class="skill-filter-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm"><span data-design-text-token="mono-sm">Web</span></button>
+          <button type="button" data-skill-filter="design" aria-pressed="false" class="skill-filter-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm"><span data-design-text-token="mono-sm">UI/UX</span></button>
+          <button type="button" data-skill-filter="ai" aria-pressed="false" class="skill-filter-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm"><span data-design-text-token="mono-sm">AI &amp; Data</span></button>
+          <button type="button" data-skill-filter="creative" aria-pressed="false" class="skill-filter-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm"><span data-design-text-token="mono-sm">Creative</span></button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <article data-skill-card="languages" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Programming Languages</h3>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">TypeScript</span></span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">Python</span></span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">C++</span></span>
+            </div>
+          </article>
+
+          <article data-skill-card="web" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Web Development</h3>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">React &amp; Next.js</span></span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">Three.js</span></span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">Tailwind CSS</span></span>
+            </div>
+          </article>
+
+          <article data-skill-card="design" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">UI/UX Design</h3>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">Figma</span></span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">Design Systems</span></span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">Prototyping</span></span>
+            </div>
+          </article>
+
+          <article data-skill-card="ai" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">AI &amp; Data Science</h3>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">PyTorch</span></span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">Pandas &amp; NumPy</span></span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">D3.js</span></span>
+            </div>
+          </article>
+
+          <article data-skill-card="creative" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Creative Interests</h3>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">GLSL Shaders</span></span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">Astronomy Club</span></span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high font-mono text-mono-sm"><span data-design-text-token="mono-sm">Web Audio</span></span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PROJECT SHOWCASE -->
+      <section id="projects" class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-orange-accent">MINI-PROJECTS</span>
+          <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface">
+            Interactive Builds
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Orbit -->
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDateRf-y02Y6_jS9CxKhOtaZgLrb98-j_8LL2hkXC8gV1vG_loiHrxv-_A502oMgRbX0POkQhJKiQoxntcbB4aPx-DSSUdx3hx6_iHt0yq1ir5O4u1dNRH3YwDxqs7C1DJ76RjKOqb3v2Eneox2wLSXLdM9WFRM_yX2uhBBOxUk5aBQeTiaWdWQiQUqAXe-nESFOZ9Aiym-RnOZaEukNkEAHRIEyPGEpHzsv3rzQN3obnGfYIfnbM" alt="Orbit simulator artwork" class="w-full h-40 object-cover" data-stitch-original-src="ead93f01315d2ed0===../../images/project_orbit.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md">Orbit</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-orange-accent">01 · SIMULATOR</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Interactive space exploration simulator with live orbital speed controls.
+              </p>
+              <div class="flex items-center justify-between pt-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Canvas 2D · Physics</span>
+                <button type="button" data-open-project="orbit" class="px-gutter-md py-gutter-xs rounded-full bg-orange-accent text-dark-background font-label text-label-lg whitespace-nowrap shrink-0">
+                  <span data-design-text-token="label-lg">Open Demo</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flow -->
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrANoVf8HzFG_nj5Wj7tAHDQBfwwbFosD0n7NpMK5lyGWfgWEdCdKdB1xDTyuAs6HF8w1dOO9itfwWdebcJ2dSKAAT1yS2E_dvyJdtL4oL1FALK5RIyVM28oDJupoy1wYpPQA4SMZpXO5avoNh_UrzDKELlWP_pqxO40R_iCT4_iXDE0wff1MnGoXeI3NRpgO7ASOPGQopsD2uyGsT4IcypqzkKEcWAd-YqEtUO5ofQCY5c_oQEa9g" alt="Flow productivity dashboard artwork" class="w-full h-40 object-cover" data-stitch-original-src="c421b6888e870c0f===../../images/project_flow.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md">Flow</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-orange-accent">02 · PRODUCTIVITY</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Intelligent student productivity dashboard for balancing labs and club sprints.
+              </p>
+              <div class="flex items-center justify-between pt-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">React · State</span>
+                <button type="button" data-open-project="flow" class="px-gutter-md py-gutter-xs rounded-full bg-orange-accent text-dark-background font-label text-label-lg whitespace-nowrap shrink-0">
+                  <span data-design-text-token="label-lg">Open Demo</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PixelLab -->
+          <article class="rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyZn2cZ3W20z6VG2o58GAXUQ3udsWhPtmRsQI-oMdTiPy8AvgbYkP1Cuz8NChi7ETetRO1Vaoa-M0XXniOnc-64tBvV654FrLKSsVaDONq5rYlKlvSfead9D-9ooPVp2gNnfxryHqL0Cqc8umGkYR2kmgsH70uVLZcntkccAZx07DvU3qmIUOtdQcW6IHToZj24xIpIyi_kny0excbi7FcZzT39R07ckK6eEJ3WNe5M2CXWoy5GOGj3UE" alt="PixelLab color playground artwork" class="w-full h-40 object-cover" data-stitch-original-src="8c6587c6d0a2f1c1===../../images/project_pixellab.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md">PixelLab</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-orange-accent">03 · DESIGN TOOL</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Creative design playground for generating high-contrast color harmonies.
+              </p>
+              <div class="flex items-center justify-between pt-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Color Math · SVG</span>
+                <button type="button" data-open-project="pixellab" class="px-gutter-md py-gutter-xs rounded-full bg-orange-accent text-dark-background font-label text-label-lg whitespace-nowrap shrink-0">
+                  <span data-design-text-token="label-lg">Open Demo</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 4: CONTACT & SOCIAL -->
+      <section id="contact" class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="rounded-xl border border-orange-accent/50 bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-orange-accent">CONNECT WITH US</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">
+            Let us build together.
+          </h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-center">
+              hello@mitaoe-builders.dev
+            </span>
+            <button id="copy-email-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-orange-accent text-dark-background font-label text-label-lg">
+              <svg id="copy-icon-default" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <svg id="copy-icon-check" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span id="copy-email-label" data-design-text-token="label-lg">Copy Email</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs">
+            <a href="#contact" class="p-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-center font-mono text-mono-sm"><span data-design-text-token="mono-sm">GitHub</span></a>
+            <a href="#contact" class="p-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-center font-mono text-mono-sm"><span data-design-text-token="mono-sm">LinkedIn</span></a>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between py-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">MITAOE Pune · 2026</span>
+          <a href="#top" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm"><span data-design-text-token="mono-sm">Back to Top</span></a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile App Bottom Navigation Dock -->
+    <nav aria-label="App bottom navigation" class="sticky bottom-0 z-40 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-background/95 dark:bg-dark-background/95 px-gutter-sm py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+      <a href="#about" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-orange-accent">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">Home</span>
+      </a>
+      <a href="#skills" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">Skills</span>
+      </a>
+      <a href="#projects" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">Projects</span>
+      </a>
+      <a href="#contact" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">Contact</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <dialog id="project-modal" class="w-[92%] max-w-md rounded-xl border border-orange-accent bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface p-gutter-md m-auto">
+    <header class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div>
+        <span id="modal-project-eyebrow" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-orange-accent">DEMO</span>
+        <h2 id="modal-project-title" data-design-text-token="headline-md" class="font-headline text-headline-md">Orbit</h2>
+        <p id="modal-project-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+      </div>
+      <button id="modal-close-btn" type="button" aria-label="Close modal" class="p-1.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </header>
+
+    <div class="py-gutter-md flex flex-col gap-gutter-md">
+      <div id="demo-orbit" class="hidden flex-col gap-gutter-sm">
+        <canvas id="orbit-canvas" width="340" height="180" class="w-full rounded-lg border border-dark-outline-variant bg-dark-surface-container-lowest"></canvas>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <label class="flex items-center gap-gutter-xs font-mono text-mono-sm">
+            <span data-design-text-token="mono-sm">Speed</span>
+            <input id="orbit-speed" type="range" min="0.2" max="3.0" step="0.1" value="1.0" class="w-24 accent-orange-accent">
+          </label>
+          <button id="orbit-toggle-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-orange-accent text-dark-background font-mono text-mono-sm"><span data-design-text-token="mono-sm">Pause</span></button>
+        </div>
+      </div>
+
+      <div id="demo-flow" class="hidden flex-col gap-gutter-sm">
+        <div class="flex gap-gutter-xs">
+          <input id="flow-new-input" type="text" placeholder="Add task..." class="flex-1 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-md">
+          <button id="flow-add-btn" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-orange-accent text-dark-background font-label text-label-lg"><span data-design-text-token="label-lg">Add</span></button>
+        </div>
+        <ul id="flow-task-list" class="flex flex-col gap-gutter-xs"></ul>
+      </div>
+
+      <div id="demo-pixellab" class="hidden flex-col gap-gutter-sm">
+        <div id="pixellab-swatches" class="grid grid-cols-4 gap-gutter-xs"></div>
+        <button id="pixellab-gen-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-orange-accent text-dark-background font-label text-label-lg self-end"><span data-design-text-token="label-lg">New Palette</span></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var iconSun = document.getElementById('icon-sun');
+      var iconMoon = document.getElementById('icon-moon');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          htmlEl.classList.add('dark');
+          iconSun.classList.remove('hidden');
+          iconMoon.classList.add('hidden');
+        } else {
+          htmlEl.classList.remove('dark');
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+        }
+        try { localStorage.setItem('mitaoe_app_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      }
+      var initDark = true;
+      try { if (localStorage.getItem('mitaoe_app_theme') === 'light') initDark = false; } catch (e) {}
+      applyTheme(initDark);
+      themeBtn.addEventListener('click', function () { applyTheme(!htmlEl.classList.contains('dark')); });
+
+      // Copy Email
+      var copyBtn = document.getElementById('copy-email-btn');
+      var copyLabel = document.getElementById('copy-email-label');
+      var cDef = document.getElementById('copy-icon-default');
+      var cChk = document.getElementById('copy-icon-check');
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('hello@mitaoe-builders.dev').catch(function () {});
+        }
+        copyLabel.textContent = 'Copied!';
+        cDef.classList.add('hidden'); cChk.classList.remove('hidden');
+        setTimeout(function () {
+          copyLabel.textContent = 'Copy Email';
+          cDef.classList.remove('hidden'); cChk.classList.add('hidden');
+        }, 1800);
+      });
+
+      // Skills Filter
+      var fBtns = document.querySelectorAll('.skill-filter-btn');
+      var sCards = document.querySelectorAll('[data-skill-card]');
+      fBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-skill-filter');
+          fBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'skill-filter-btn px-gutter-md py-gutter-xs rounded-full bg-orange-accent text-dark-background font-mono text-mono-sm'
+              : 'skill-filter-btn px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm';
+          });
+          sCards.forEach(function (c) {
+            c.hidden = !(cat === 'all' || c.getAttribute('data-skill-card') === cat);
+          });
+        });
+      });
+
+      // Modals & Mini-Demos
+      var modal = document.getElementById('project-modal');
+      var demoOrbit = document.getElementById('demo-orbit');
+      var demoFlow = document.getElementById('demo-flow');
+      var demoPixel = document.getElementById('demo-pixellab');
+      var orbitCanvas = document.getElementById('orbit-canvas');
+      var orbitCtx = orbitCanvas.getContext('2d');
+      var orbitSpeed = document.getElementById('orbit-speed');
+      var orbitRunning = true, orbitAngle = 0, orbitRaf = null;
+
+      document.getElementById('orbit-toggle-btn').addEventListener('click', function () {
+        orbitRunning = !orbitRunning;
+        this.querySelector('span').textContent = orbitRunning ? 'Pause' : 'Resume';
+      });
+      function drawOrbit() {
+        if (!modal.open || demoOrbit.classList.contains('hidden')) return;
+        orbitCtx.fillStyle = '#0E0E14';
+        orbitCtx.fillRect(0, 0, 340, 180);
+        if (orbitRunning) orbitAngle += 0.025 * parseFloat(orbitSpeed.value);
+        orbitCtx.strokeStyle = 'rgba(249, 115, 22, 0.55)';
+        orbitCtx.beginPath(); orbitCtx.ellipse(170, 90, 95, 48, 0, 0, Math.PI * 2); orbitCtx.stroke();
+        orbitCtx.fillStyle = '#F97316';
+        orbitCtx.beginPath(); orbitCtx.arc(170, 90, 12, 0, Math.PI * 2); orbitCtx.fill();
+        orbitCtx.fillStyle = '#7C3AED';
+        orbitCtx.beginPath(); orbitCtx.arc(170 + Math.cos(orbitAngle) * 95, 90 + Math.sin(orbitAngle) * 48, 7, 0, Math.PI * 2); orbitCtx.fill();
+        orbitRaf = requestAnimationFrame(drawOrbit);
+      }
+
+      var tasks = [{ text: 'MITAOE Club Demo', done: true }, { text: 'Test Three.js Mobile', done: false }];
+      var flowList = document.getElementById('flow-task-list');
+      function renderFlow() {
+        flowList.innerHTML = '';
+        tasks.forEach(function (t, i) {
+          var li = document.createElement('li');
+          li.className = 'p-gutter-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-xs';
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'text-left flex-1 font-body text-body-md ' + (t.done ? 'line-through opacity-70' : '');
+          b.textContent = (t.done ? '[Done] ' : '[ ] ') + t.text;
+          b.addEventListener('click', function () { tasks[i].done = !tasks[i].done; renderFlow(); });
+          li.appendChild(b); flowList.appendChild(li);
+        });
+      }
+      document.getElementById('flow-add-btn').addEventListener('click', function () {
+        var inp = document.getElementById('flow-new-input');
+        if (!inp.value.trim()) return;
+        tasks.push({ text: inp.value.trim(), done: false });
+        inp.value = ''; renderFlow();
+      });
+
+      var palIdx = 0;
+      var pals = [['#0E0E14', '#F97316', '#7C3AED', '#E4E1EB'], ['#1B1B22', '#EA580C', '#FB923C', '#F2EFFA']];
+      function renderPal() {
+        var w = document.getElementById('pixellab-swatches');
+        w.innerHTML = '';
+        pals[palIdx].forEach(function (h) {
+          var d = document.createElement('div');
+          d.className = 'h-12 rounded-md border border-light-outline-variant dark:border-dark-outline-variant';
+          d.style.background = h;
+          w.appendChild(d);
+        });
+      }
+      document.getElementById('pixellab-gen-btn').addEventListener('click', function () {
+        palIdx = (palIdx + 1) % pals.length; renderPal();
+      });
+
+      document.querySelectorAll('[data-open-project]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var k = btn.getAttribute('data-open-project');
+          document.getElementById('modal-project-title').textContent = k.toUpperCase();
+          demoOrbit.classList.add('hidden'); demoOrbit.classList.remove('flex');
+          demoFlow.classList.add('hidden'); demoFlow.classList.remove('flex');
+          demoPixel.classList.add('hidden'); demoPixel.classList.remove('flex');
+          if (k === 'orbit') { demoOrbit.classList.remove('hidden'); demoOrbit.classList.add('flex'); }
+          if (k === 'flow') { demoFlow.classList.remove('hidden'); demoFlow.classList.add('flex'); renderFlow(); }
+          if (k === 'pixellab') { demoPixel.classList.remove('hidden'); demoPixel.classList.add('flex'); renderPal(); }
+          if (typeof modal.showModal === 'function') modal.showModal();
+          if (k === 'orbit') { cancelAnimationFrame(orbitRaf); drawOrbit(); }
+        });
+      });
+      document.getElementById('modal-close-btn').addEventListener('click', function () {
+        cancelAnimationFrame(orbitRaf); if (modal.open) modal.close();
+      });
+
+      // Three.js 3D Desk (Orange-accented mobile stage)
+      var stage = document.getElementById('three-stage');
+      if (typeof THREE !== 'undefined' && stage) {
+        try {
+          var scene = new THREE.Scene();
+          scene.background = new THREE.Color(0x0E0E14);
+          var w = stage.clientWidth || 350, h = stage.clientHeight || 300;
+          var camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+          var defCam = { theta: 0.65, phi: 1.0, radius: 7.2, tx: 0, ty: 0.5, tz: 0 };
+          var camState = Object.assign({}, defCam), camTarget = Object.assign({}, defCam);
+
+          var renderer = new THREE.WebGLRenderer({ antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(w, h);
+          renderer.domElement.style.display = 'block';
+          renderer.domElement.style.width = '100%';
+          renderer.domElement.style.height = '100%';
+          stage.insertBefore(renderer.domElement, stage.firstChild);
+
+          scene.add(new THREE.HemisphereLight(0xFFDCC6, 0x1B1B22, 0.7));
+          var dirLight = new THREE.DirectionalLight(0xFFFFFF, 1.0);
+          dirLight.position.set(4, 7, 5);
+          scene.add(dirLight);
+          var orangeGlow = new THREE.PointLight(0xF97316, 2.2, 10);
+          orangeGlow.position.set(1.6, 2.0, -0.5);
+          scene.add(orangeGlow);
+
+          var desk = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.16, 2.2), new THREE.MeshStandardMaterial({ color: 0x24212E, roughness: 0.6 }));
+          scene.add(desk);
+
+          var laptop = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.06, 0.75), new THREE.MeshStandardMaterial({ color: 0x3A3846 }));
+          laptop.position.set(-1.0, 0.12, 0.25);
+          laptop.userData.id = 'laptop';
+          scene.add(laptop);
+
+          var lid = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.7, 0.04), new THREE.MeshStandardMaterial({ color: 0xF97316, emissive: 0x783200, emissiveIntensity: 0.35 }));
+          lid.position.set(-1.0, 0.45, -0.1);
+          lid.userData.id = 'laptop';
+          scene.add(lid);
+
+          var mon = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.95, 0.08), new THREE.MeshStandardMaterial({ color: 0x1B1B22, emissive: 0x7C3AED, emissiveIntensity: 0.25 }));
+          mon.position.set(0.25, 0.8, -0.55);
+          mon.userData.id = 'monitor';
+          scene.add(mon);
+
+          var kb = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.06, 0.4), new THREE.MeshStandardMaterial({ color: 0xF97316 }));
+          kb.position.set(0.15, 0.12, 0.42);
+          kb.userData.id = 'keyboard';
+          scene.add(kb);
+
+          var lamp = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.3, 16), new THREE.MeshStandardMaterial({ color: 0xFF8D4B, emissive: 0xF97316, emissiveIntensity: 0.6 }));
+          lamp.position.set(1.55, 1.1, -0.45);
+          lamp.userData.id = 'lamp';
+          scene.add(lamp);
+
+          var infoMap = {
+            laptop: { tag: 'WEBGL', title: 'Laptop', desc: 'Interactive 3D & UI prototyping.', cam: { theta: 0.3, phi: 1.05, radius: 4.5, tx: -1.0, ty: 0.4, tz: 0.1 } },
+            monitor: { tag: 'CODE', title: 'Monitor', desc: 'TypeScript, React & Python builds.', cam: { theta: 0.1, phi: 1.1, radius: 4.4, tx: 0.25, ty: 0.8, tz: -0.4 } },
+            keyboard: { tag: 'WORKFLOW', title: 'Keyboard', desc: 'Orange-accented mechanical board.', cam: { theta: 0.45, phi: 0.85, radius: 3.8, tx: 0.15, ty: 0.15, tz: 0.4 } },
+            lamp: { tag: 'LIGHTING', title: 'Desk Lamp', desc: 'Warm orange studio ambiance.', cam: { theta: 0.9, phi: 1.0, radius: 4.4, tx: 1.4, ty: 0.8, tz: -0.3 } }
+          };
+
+          var insp = document.getElementById('scene-inspector');
+          function focusObj(id) {
+            var d = infoMap[id]; if (!d) return;
+            Object.assign(camTarget, d.cam);
+            document.getElementById('inspector-tag').textContent = d.tag;
+            document.getElementById('inspector-title').textContent = d.title;
+            document.getElementById('inspector-desc').textContent = d.desc;
+            insp.classList.remove('hidden');
+          }
+          document.getElementById('inspector-close').addEventListener('click', function () { insp.classList.add('hidden'); });
+          document.getElementById('reset-camera-btn').addEventListener('click', function () { Object.assign(camTarget, defCam); insp.classList.add('hidden'); });
+          document.querySelectorAll('[data-focus-target]').forEach(function (b) {
+            b.addEventListener('click', function () { focusObj(b.getAttribute('data-focus-target')); });
+          });
+
+          var dragging = false, px = 0, py = 0;
+          renderer.domElement.addEventListener('pointerdown', function (e) { dragging = true; px = e.clientX; py = e.clientY; });
+          window.addEventListener('pointermove', function (e) {
+            if (!dragging) return;
+            camTarget.theta -= (e.clientX - px) * 0.01;
+            camTarget.phi = Math.max(0.5, Math.min(1.4, camTarget.phi - (e.clientY - py) * 0.01));
+            px = e.clientX; py = e.clientY;
+          });
+          window.addEventListener('pointerup', function () { dragging = false; });
+
+          var visible = true;
+          if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.05 }).observe(stage);
+          }
+          function anim() {
+            requestAnimationFrame(anim);
+            if (!visible) return;
+            camState.theta += (camTarget.theta - camState.theta) * 0.08;
+            camState.phi += (camTarget.phi - camState.phi) * 0.08;
+            camState.radius += (camTarget.radius - camState.radius) * 0.08;
+            camState.tx += (camTarget.tx - camState.tx) * 0.08;
+            camState.ty += (camTarget.ty - camState.ty) * 0.08;
+            camState.tz += (camTarget.tz - camState.tz) * 0.08;
+            camera.position.x = camState.tx + camState.radius * Math.sin(camState.phi) * Math.sin(camState.theta);
+            camera.position.y = camState.ty + camState.radius * Math.cos(camState.phi);
+            camera.position.z = camState.tz + camState.radius * Math.sin(camState.phi) * Math.cos(camState.theta);
+            camera.lookAt(camState.tx, camState.ty, camState.tz);
+            renderer.render(scene, camera);
+          }
+          anim();
+        } catch (e) {}
+      }
+    })();
+  </script>
+
+
+</body></html>
